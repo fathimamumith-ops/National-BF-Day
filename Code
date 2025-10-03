@@ -1,0 +1,56 @@
+import random
+
+class GameWebsite:
+    def __init__(self):
+        self.games = ['Wordle', 'Strands', 'Connections', 'Mini Crossword']
+        self.theme_colors = {
+            'pink': '#FFC0CB',
+            'cream': '#FFFDD0',
+            'pastel_brown': '#D2B48C',
+            'dark_brown': '#654321'
+        }
+        self.homepage = '''
+        <div style='font-family: 'Georgia', serif; background-color: {pastel_brown}; padding: 20px; display: flex; flex-direction: column; align-items: center;'>
+            <h1 style='color: {dark_brown}; text-align: center; font-size: 24px; margin: 10px 0;'>Happy National Boyfriend Day &#10084;</h1>
+            <div style='font-size: 24px; color: {pink}; text-align: center; margin: 10px 0;'>The Lover Times</div>
+            <div style='text-align: center; margin: 10px 0;'>
+                <img src='boyfriend_placeholder.jpg' alt='Your Boyfriend' style='width: 100%; max-width: 200px; height: auto; border-radius: 50%; border: 5px solid {pink};'>
+            </div>
+        </div>
+        '''.format(**self.theme_colors)
+        self.blurb = '''
+        <a href='article_placeholder.html' style='color: {dark_brown}; text-decoration: none; font-size: 18px;'>
+            Breaking: the best boyfriend on the planet has been crowned for National Boyfriend Day. Competitors from every timezone tried. He won. Everyone else? Better luck next year. &#10084;
+        </a>
+        '''.format(**self.theme_colors)
+        self.nav_menu = '''
+        <nav style='background-color: {cream}; padding: 10px; display: flex; flex-direction: column; align-items: center;'>
+            <ul style='list-style-type: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 600px;'>
+        '''.format(**self.theme_colors)
+        for game in self.games:
+            self.nav_menu += '''
+            <li style='margin: 5px 10px;'>
+                <a href='{game.lower().replace(' ', '_')}_placeholder.html' style='color: {dark_brown}; text-decoration: none; font-size: 16px;'>{game} &#10084;</a>
+            </li>
+            '''.format(game=game, **self.theme_colors)
+        self.nav_menu += '''
+            </ul>
+        </nav>
+        '''.format(**self.theme_colors)
+
+    def visit(self):
+        played_game = random.choice(self.games)
+        print(self.homepage)
+        print(self.blurb)
+        print(self.nav_menu)
+        print(f'Visited boyfriend's game website. Played: {played_game}')
+
+def visit_game_website():
+    try:
+        website = GameWebsite()
+        website.visit()
+    except Exception as e:
+        print(f'An error occurred: {e}')
+
+if __name__ == '__main__':
+    visit_game_website()
